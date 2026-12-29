@@ -111,8 +111,7 @@ fun ShowcaseScreen(onOpenExample: (NavKey) -> Unit, modifier: Modifier = Modifie
             verticalArrangement = Arrangement.spacedBy(FoundationSpacing.md),
         ) {
             Text("Material 3 Expressive catalog", style = MaterialTheme.typography.headlineSmall)
-            SearchBar(query = "", onQueryChange = {}, onSearch = {}, active = false, onActiveChange = {},
-                leadingIcon = { IconButton(onClick = {}) { Icon(Icons.Filled.Search, "Search") } }) { }
+            SearchBar(query = "", onQueryChange = {}, onSearch = {}, active = false, onActiveChange = {}) { }
             Row(horizontalArrangement = Arrangement.spacedBy(FoundationSpacing.sm)) {
                 Button(onClick = {}) { Text("Button") }
                 OutlinedButton(onClick = {}) { Text("Outlined") }
