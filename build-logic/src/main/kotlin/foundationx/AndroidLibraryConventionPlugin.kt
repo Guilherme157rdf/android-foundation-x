@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 Guilherme157rdf
+ * Base: Android Open Source Project (Apache-2.0) — ver LICENSE e NOTICE.md.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +18,7 @@
 package foundationx
 
 import com.android.build.gradle.LibraryExtension
+import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -27,18 +29,19 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("com.android.library")
-            extensions.configure(LibraryExtension::class.java) { android ->
-                android.compileSdk = 37
-                android.defaultConfig.minSdk = 24
-                android.defaultConfig.targetSdk = 37
-                android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
-                android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
-                android.buildFeatures.aidl = false
-                android.buildFeatures.buildConfig = false
-                android.buildFeatures.shaders = false
-                if (android.namespace == null) {
+            val android = extensions.getByType(LibraryExtension::class.java)
+            with(android) {
+                compileSdk = 37
+                defaultConfig.minSdk = 24
+                defaultConfig.targetSdk = 37
+                compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+                compileOptions.targetCompatibility = JavaVersion.VERSION_17
+                buildFeatures.aidl = false
+                buildFeatures.buildConfig = false
+                buildFeatures.shaders = false
+                if (namespace == null) {
                     val derived = path.removePrefix(":").split("-").joinToString(".")
-                    android.namespace = "dev.foundationx.$derived"
+                    namespace = "dev.foundationx.$derived"
                 }
             }
             tasks.withType(KotlinCompile::class.java).configureEach {

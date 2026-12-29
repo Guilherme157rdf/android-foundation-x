@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 Guilherme157rdf
+ * Base: Android Open Source Project (Apache-2.0) — ver LICENSE e NOTICE.md.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,14 +20,14 @@ package foundationx
 import com.android.build.gradle.LibraryExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
-import org.gradle.kotlin.dsl.dependencies
 
-/** Compose + BOM. Aplica o compilador e adiciona apenas plataforma/UI/Material3 usados pela fundação. */
+/** Compose + BOM 2026.09.00 (espelha gradle/libs.versions.toml). */
 class ComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
-            extensions.configure(LibraryExtension::class.java) { it.buildFeatures.compose = true }
+            val android = extensions.getByType(LibraryExtension::class.java)
+            android.buildFeatures.compose = true
             dependencies {
                 val bom = dependencies.platform("androidx.compose:compose-bom:2026.09.00")
                 add("implementation", bom)

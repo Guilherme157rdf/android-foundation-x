@@ -1,5 +1,6 @@
 /*
  * Copyright (C) 2026 Guilherme157rdf
+ * Base: Android Open Source Project (Apache-2.0) — ver LICENSE e NOTICE.md.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -17,6 +18,7 @@
 package foundationx
 
 import com.android.build.gradle.AppExtension
+import org.gradle.api.JavaVersion
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -27,13 +29,14 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("com.android.application")
-            extensions.configure(AppExtension::class.java) { android ->
-                android.compileSdk = 37
-                android.defaultConfig.targetSdk = 37
-                android.defaultConfig.minSdk = 24
-                android.compileOptions.sourceCompatibility = JavaVersion.VERSION_17
-                android.compileOptions.targetCompatibility = JavaVersion.VERSION_17
-                if (android.namespace == null) android.namespace = "dev.foundationx.app"
+            val android = extensions.getByType(AppExtension::class.java)
+            with(android) {
+                compileSdk = 37
+                defaultConfig.targetSdk = 37
+                defaultConfig.minSdk = 24
+                compileOptions.sourceCompatibility = JavaVersion.VERSION_17
+                compileOptions.targetCompatibility = JavaVersion.VERSION_17
+                if (namespace == null) namespace = "dev.foundationx.app"
             }
             tasks.withType(KotlinCompile::class.java).configureEach {
                 compilerOptions.jvmTarget.set(JvmTarget.JVM_17)
