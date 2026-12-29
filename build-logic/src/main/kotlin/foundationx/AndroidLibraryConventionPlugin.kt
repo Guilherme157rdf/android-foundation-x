@@ -29,7 +29,7 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         with(target) {
             pluginManager.apply("com.android.library")
-            val android = extensions.getByType(LibraryExtension::class.java)
+            val android = extensions.getByName("android", LibraryExtension::class.java)
             with(android) {
                 compileSdk = 37
                 defaultConfig.minSdk = 24

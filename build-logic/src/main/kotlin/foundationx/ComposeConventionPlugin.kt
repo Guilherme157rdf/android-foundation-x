@@ -25,7 +25,7 @@ import org.gradle.api.Project
 class ComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         target.pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
-        val android = target.extensions.getByType(LibraryExtension::class.java)
+        val android = target.extensions.getByName("android", LibraryExtension::class.java)
         android.buildFeatures.compose = true
         val deps = target.dependencies
         val bom = deps.platform("androidx.compose:compose-bom:2026.09.00")
