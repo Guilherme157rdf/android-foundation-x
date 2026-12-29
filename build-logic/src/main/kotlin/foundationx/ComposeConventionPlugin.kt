@@ -20,12 +20,13 @@ package foundationx
 import com.android.build.gradle.LibraryExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.getByName
 
 /** Compose + BOM 2026.09.00 (espelha gradle/libs.versions.toml). */
 class ComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
         target.pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
-        val android = target.extensions.getByName("android", LibraryExtension::class.java)
+        val android = target.extensions.getByName<LibraryExtension>("android")
         android.buildFeatures.compose = true
         val deps = target.dependencies
         val bom = deps.platform("androidx.compose:compose-bom:2026.09.00")
