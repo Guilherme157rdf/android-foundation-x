@@ -49,7 +49,7 @@ the [`ComposeUiFlags`](https://developer.android.com/reference/kotlin/androidx/c
 
 
 ```kotlin
-class MyApplication : Application() {
+class FoundationXApplication : Application() {
     override fun onCreate() {
         ComposeUiFlags.isMediaQueryIntegrationEnabled = true
         super.onCreate()

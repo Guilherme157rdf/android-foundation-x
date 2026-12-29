@@ -14,6 +14,8 @@
  * limitations under the License.
  */
 
+includeBuild("build-logic")
+
 pluginManagement {
     repositories {
         gradlePluginPortal()
@@ -37,4 +39,5 @@ include(":core-testing")
 include(":core-ui")
 include(":feature-mymodel-navigation")
 include(":feature-mymodel")
+include(":feature-showcase")
 include(":test-app")

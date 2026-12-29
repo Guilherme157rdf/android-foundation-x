@@ -3,7 +3,7 @@
 Método: `gh api` (árvores, licenças, pushed_at) + leitura dos arquivos-chave. Nenhuma implementação antes disto.
 
 ## Melhor base
-**`android/architecture-templates` branch `multimodule`** (Apache-2.0, push 2026-12-18): AGP 9.4.1, Kotlin 2.4.20, Compose BOM 2026.09.00, Navigation 3 1.2.0 (estável), Room 2.8.5, Hilt 2.60.1, KSP 2.3.12, Gradle 9.8.0, configuration-cache já ligado. A branch `base` é single-module útil como leitura, mas inferior para fundação reutilizável. Decisão: partir de `multimodule`, package renomeado `android.template` → `dev.foundationx` (LICENSE/headers preservados).
+**`android/architecture-templates` branch `multimodule`** (Apache-2.0, push 2026-12-18): AGP 9.4.1, Kotlin 2.4.20, Compose BOM 2026.09.00, Navigation 3 1.2.0 (estável), Room 2.8.5, Hilt 2.60.1, KSP 2.3.12, Gradle 9.8.0, configuration-cache já ligado. A branch `base` é single-module útil como leitura, mas inferior para fundação reutilizável. Decisão: partir de `multimodule`, package renomeado `dev.foundationx` → `dev.foundationx` (LICENSE/headers preservados).
 
 ## Repositórios avaliados
 | Repo | Licença | Veredito |

@@ -1,6 +1,5 @@
 /*
  * Copyright (C) 2026 Guilherme157rdf
- * Base: Android Open Source Project (Apache-2.0) — ver LICENSE e NOTICE.md.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.

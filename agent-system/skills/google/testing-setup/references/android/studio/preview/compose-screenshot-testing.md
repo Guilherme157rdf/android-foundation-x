@@ -160,13 +160,13 @@ package com.example.yourapp
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.android.tools.screenshot.PreviewTest
-import com.example.yourapp.ui.theme.MyApplicationTheme
+import com.example.yourapp.ui.theme.FoundationXTheme
 
 @PreviewTest
 @Preview(showBackground = true)
 @Composable
 fun GreetingPreview() {
-    MyApplicationTheme {
+    FoundationXTheme {
         Greeting("Android!")
     }
 }
