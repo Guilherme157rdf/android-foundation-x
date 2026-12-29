@@ -24,19 +24,16 @@ import org.gradle.api.Project
 /** Compose + BOM 2026.09.00 (espelha gradle/libs.versions.toml). */
 class ComposeConventionPlugin : Plugin<Project> {
     override fun apply(target: Project) {
-        with(target) {
-            pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
-            val android = extensions.getByType(LibraryExtension::class.java)
-            android.buildFeatures.compose = true
-            dependencies {
-                val bom = dependencies.platform("androidx.compose:compose-bom:2026.09.00")
-                add("implementation", bom)
-                add("androidTestImplementation", bom)
-                add("implementation", "androidx.compose.ui:ui")
-                add("implementation", "androidx.compose.ui:ui-tooling-preview")
-                add("implementation", "androidx.compose.material3:material3")
-                add("debugImplementation", "androidx.compose.ui:ui-tooling")
-            }
-        }
+        target.pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
+        val android = target.extensions.getByType(LibraryExtension::class.java)
+        android.buildFeatures.compose = true
+        val deps = target.dependencies
+        val bom = deps.platform("androidx.compose:compose-bom:2026.09.00")
+        deps.add("implementation", bom)
+        deps.add("androidTestImplementation", bom)
+        deps.add("implementation", "androidx.compose.ui:ui")
+        deps.add("implementation", "androidx.compose.ui:ui-tooling-preview")
+        deps.add("implementation", "androidx.compose.material3:material3")
+        deps.add("debugImplementation", "androidx.compose.ui:ui-tooling")
     }
 }

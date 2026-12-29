@@ -29,10 +29,6 @@ gradlePlugin {
             id = "foundationx.android.library"
             implementationClass = "foundationx.AndroidLibraryConventionPlugin"
         }
-        create("foundationxAndroidApplication") {
-            id = "foundationx.android.application"
-            implementationClass = "foundationx.AndroidApplicationConventionPlugin"
-        }
         create("foundationxCompose") {
             id = "foundationx.compose"
             implementationClass = "foundationx.ComposeConventionPlugin"
